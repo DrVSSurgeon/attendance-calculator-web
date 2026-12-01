@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Attendance Calculator</title>
+  <meta name="color-scheme" content="dark light" />
+  <style>
+    :root {
+      color-scheme: dark light;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: rgba(15, 23, 42, 0.1);
+      --accent: #0284c7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0f16;
+        --card: #121824;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: rgba(255, 255, 255, 0.1);
+        --accent: #38bdf8;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.5rem;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .meta {
+      margin: 0 0 22px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    h2 {
+      margin: 22px 0 8px;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    p, li {
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+    ul {
+      padding-left: 20px;
+      margin: 6px 0 12px;
+    }
+    strong { color: var(--text); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .notice {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(2, 132, 199, 0.08);
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy</h1>
+    <p class="meta">Attendance Calculator (<code>com.lnmc.attendancestudio</code>) &bull; Effective Date: December 1, 2026</p>
+
+    <div class="notice">
+      <strong>Independent Student Utility:</strong> Attendance Calculator is an independent, unofficial student companion app built for L.N. Medical College &amp; Research Centre (LNMC) students. It is not affiliated with, endorsed by, or officially connected to LNCT University, LNMC, or AccSoft.
+    </div>
+
+    <h2>1. AccSoft Credentials &amp; Attendance Data</h2>
+    <ul>
+      <li><strong>Android App:</strong> Your AccSoft Login ID and Password are encrypted locally on your device using Android Keystore (<code>EncryptedSharedPreferences</code>) and are transmitted directly and exclusively to the official AccSoft portal (<code>https://accsoft.lnctu.ac.in</code>) to fetch your attendance and timetable. Your AccSoft credentials are never transmitted to any developer database or third-party server.</li>
+      <li><strong>Web PWA:</strong> Browser local/session storage never saves your AccSoft password. When you use live Web sync, credentials are transmitted over HTTPS solely to our stateless, zero-log relay worker forwarding directly to <code>accsoft.lnctu.ac.in</code> and are immediately discarded from memory after the request completes.</li>
+      <li><strong>Attendance Records &amp; Flags:</strong> Your subject attendance totals, leave plans, and personal flags are stored only on your own device.</li>
+    </ul>
+
+    <h2>2. Basic Profile Check-In (Usage &amp; Access Management)</h2>
+    <p>
+      After a successful AccSoft sync (throttled to at most once every 24 hours per user, and skipped completely in Web One-Time Session mode), the app transmits strictly non-sensitive basic profile fields over HTTPS to our private Cloudflare Worker service:
+    </p>
+    <ul>
+      <li>Student Name</li>
+      <li>Batch (e.g., 2022–2026) and Roll Number</li>
+      <li>App Platform (Android or Web) and App Version</li>
+    </ul>
+    <p>
+      This limited information is used <strong>solely for batch usage analytics and access management</strong>. It does not include passwords or attendance percentages, and it is <strong>never sold, rented, or shared with third parties</strong>.
+    </p>
+
+    <h2>3. Permissions &amp; Security</h2>
+    <ul>
+      <li>The Android app requests only minimal network and haptic feedback permissions (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>VIBRATE</code>) and enforces HTTPS-only network transport.</li>
+      <li>All network communication is encrypted in transit using TLS/HTTPS.</li>
+    </ul>
+
+    <h2>4. Data Retention &amp; Deletion Requests</h2>
+    <p>
+      On your device, you can clear all stored app data and credentials at any time using <strong>Settings &rarr; Log Out</strong> or <strong>Reset App Data</strong>, or by uninstalling the app.
+    </p>
+    <p>
+      To request deletion of your basic check-in record (Student Name, Batch, Roll Number) from our private roster, please email the developer at
+      <a href="mailto:attendance.lnmc@gmail.com">attendance.lnmc@gmail.com</a> with your Batch and Roll Number.
+    </p>
+  </main>
+</body>
+</html>
