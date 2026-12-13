@@ -1,11 +1,24 @@
-const CACHE_NAME = 'attendance-pwa-v1';
+const CACHE_NAME = 'attendance-pwa-v2';
+
+function isUncachedConfigOrApiRequest(url) {
+  const path = url.pathname || '';
+  return (
+    /\/(?:manifest|catalog)\.json$/i.test(path) ||
+    /\/batches\/[^/]+\.json$/i.test(path) ||
+    path.includes('/api/')
+  );
+}
 
 self.addEventListener('install', event => {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache =>
-      cache.addAll(['./', './index.html', './manifest.webmanifest', './apple-touch-icon.png', './favicon.svg']).catch(() => {})
-    )
+    caches
+      .open(CACHE_NAME)
+      .then(cache =>
+        cache
+          .addAll(['./', './index.html', './manifest.webmanifest', './apple-touch-icon.png', './favicon.svg'])
+          .catch(() => {})
+      )
   );
 });
 
@@ -25,6 +38,13 @@ self.addEventListener('fetch', event => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
+
+  // Never serve stale Service Worker cache for remote/local batch JSONs, manifests, or API requests
+  if (isUncachedConfigOrApiRequest(url)) {
+    event.respondWith(fetch(req, { cache: 'no-store' }));
+    return;
+  }
+
   if (url.origin !== self.location.origin) {
     return;
   }
@@ -32,7 +52,7 @@ self.addEventListener('fetch', event => {
   // Always network-first for HTML navigations so GitHub Pages updates land immediately
   if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-store' })
         .then(res => {
           if (res.ok) {
             const copy = res.clone();
@@ -45,7 +65,7 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Cache-first for Vite content-hashed assets & icons
+  // Cache-first strictly for Vite content-hashed assets & icons
   event.respondWith(
     caches.match(req).then(cached => {
       if (cached) return cached;
