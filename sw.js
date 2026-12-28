@@ -1,4 +1,4 @@
-const CACHE_NAME = 'attendance-pwa-v2';
+const CACHE_NAME = 'attendance-pwa-v2.3.24-251-my7oiwtl';
 
 function isUncachedConfigOrApiRequest(url) {
   const path = url.pathname || '';
@@ -11,14 +11,21 @@ function isUncachedConfigOrApiRequest(url) {
 
 self.addEventListener('install', event => {
   self.skipWaiting();
+  const precacheUrls = [
+    './',
+    './index.html',
+    './manifest.webmanifest',
+    './apple-touch-icon.png',
+    './favicon.svg'
+  ];
   event.waitUntil(
-    caches
-      .open(CACHE_NAME)
-      .then(cache =>
-        cache
-          .addAll(['./', './index.html', './manifest.webmanifest', './apple-touch-icon.png', './favicon.svg'])
-          .catch(() => {})
+    caches.open(CACHE_NAME).then(cache =>
+      Promise.all(
+        precacheUrls.map(url =>
+          cache.add(new Request(url, { cache: 'reload' })).catch(() => {})
+        )
       )
+    )
   );
 });
 
@@ -54,7 +61,7 @@ self.addEventListener('fetch', event => {
     event.respondWith(
       fetch(req, { cache: 'no-store' })
         .then(res => {
-          if (res.ok) {
+          if (res.ok && res.type === 'basic') {
             const copy = res.clone();
             caches.open(CACHE_NAME).then(c => c.put(req, copy)).catch(() => {});
           }
