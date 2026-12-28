@@ -1,4 +1,4 @@
-const CACHE_NAME = 'attendance-pwa-v2.3.26-253-my7u5p0e';
+const CACHE_NAME = 'attendance-pwa-v2.3.27-254-my7vzfd9';
 
 function isUncachedConfigOrApiRequest(url) {
   const path = url.pathname || '';
